@@ -1,0 +1,7 @@
+
+pytest==9.1.1
+playwright==1.63.0
+pytest-playwright
+python-dotenv
+pytest-html
+pytest-xdist==3.8.0
