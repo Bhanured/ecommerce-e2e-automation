@@ -38,6 +38,7 @@ def validate_credentials(*credential_names):
         )
 
 @pytest.mark.order(1)
+@pytest.mark.smoke
 # 1. Login with valid credentials
 def test_login_valid_credentials(page: Page):
     validate_credentials("TEST_valid_EMAIL", "TEST_valid_PASSWORD")
@@ -71,6 +72,7 @@ def test_login_with_invalid_email(page: Page):
     ).to_contain_text("No customer account found")
 
 @pytest.mark.order(3)
+@pytest.mark.regression
 # 3. Valid email with an invalid password
 def test_login_with_valid_email_invalid_password(page: Page):
     validate_credentials("TEST_valid_EMAIL", "TEST_invalid_PASSWORD")
