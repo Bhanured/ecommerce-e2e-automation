@@ -10,6 +10,7 @@ class ShoppingCart:
         self.search_input = page.locator(".search-box-text")
         self.search_menu_suggestions = page.locator(".ui-menu-item")
         self.product_title = page.locator(".product-title")
+        self.product_name=page.locator(".product-name")
         self.add_to_cart_button = page.locator(
             ".button-1.add-to-cart-button"
         )
@@ -53,10 +54,10 @@ class ShoppingCart:
     # --------------------------------------------------
 
     def enter_product_name(self, product_name):
-        self.search_input.fill(product_name)
+        self.search_input.type(product_name)
 
     def get_the_list_of_suggestions(self):
-        self.search_menu_suggestions.first.wait_for(
+        self.search_menu_suggestions.nth(0).wait_for(
             state="visible",
             timeout=5000,
         )
@@ -77,6 +78,10 @@ class ShoppingCart:
 
     def get_product_title(self, product_name):
         title = self.product_title.filter(has_text=product_name)
+        expect(title).to_be_visible()
+        return title.inner_text()
+    def get_product_name(self):
+        title = self.product_name
         expect(title).to_be_visible()
         return title.inner_text()
 
