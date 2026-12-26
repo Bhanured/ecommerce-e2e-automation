@@ -76,8 +76,11 @@ def verify_cheap_computer_configuration(shoppingcart):
 def test_search_the_product(logged_in_page):
     shoppingcart = ShoppingCart(logged_in_page)
 
+    #shoppingcart.enter_product_name(CHEAP_COMPUTER["product"])
+    #shoppingcart.click_search_button()
     shoppingcart.enter_product_name(CHEAP_COMPUTER["product"])
-    shoppingcart.click_search_button()
+    shoppingcart.click_on_matching_product_from_suggestion(shoppingcart.get_the_list_of_suggestions(),CHEAP_COMPUTER["product"])
+    assert shoppingcart.get_product_name() == CHEAP_COMPUTER["product"]
 
 
 @pytest.mark.order(11)

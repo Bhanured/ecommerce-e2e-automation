@@ -1,6 +1,7 @@
 .venv/
 __pycache__/
 .pytest_cache/
+.auth/
 test-results/
 playwright-report/
 blob-report/
